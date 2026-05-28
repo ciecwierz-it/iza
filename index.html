@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>losowanie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <img src="https://play-lh.googleusercontent.com/YEXq73rLVoyWw9utMtzHEV0BJfNmtcotGzH3Z15ToTFQuvB-Km-KmkzOMsx89Wv5S9K3" alt="dice icon">
+        </header>
+        <section class="los">
+            <h1>Losowanie</h1>
+            <input id="liczba1" type="number" placeholder="od liczby" required>
+            <input id="liczba2" type="number" placeholder="do liczby" required>
+            <br>
+            <button class="bt1" onclick="losuj()">Losuj</button>
+            <button onclick="wyczysc()">Wyczyść</button>
+        </section>
+        <section class="wynik">
+            <div id="wynik">
+                <ol id="lista"></ol>
+            </div>
+            <div id="max"></div>
+        </section>
+        <section class="spotify">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6YNpo9acWMA4M17ywKHns9?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </section>
+        <footer>©Losowanie by Mossad</footer>
+    </main>
+    <script>
+        function losuj(){
+            let liczba1 = parseInt(document.getElementById("liczba1").value);
+            let liczba2 = parseInt(document.getElementById("liczba2").value);
+            const max = document.getElementById("max");
+            max.innerHTML = "";
+            const lista = document.getElementById("lista");
+            const li = document.createElement("li");
+
+            let wynik = Math.floor(Math.random() * (liczba2 - liczba1 + 1)) + liczba1;
+
+            li.textContent = wynik;
+            lista.appendChild(li);
+
+            if (lista.children.length > 5){
+                max.innerHTML = "Osiągnięto maksymalną liczbę losów";
+                lista.innerHTML = "";
+            }
+        }
+        function wyczysc(){
+            document.getElementById("lista").innerHTML = "";
+        }
+    </script>
+    <script src="three.r134.min.js"></script>
+    <script src="vanta.fog.min.js"></script>
+    <script>
+    VANTA.FOG({
+      el: "body",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      highlightColor: 0xff,
+      midtoneColor: 0xffffff,
+      baseColor: 0xffffff,
+      blurFactor: 0.64,
+      speed: 1.50
+    })
+    </script>
+</body>
+</html>
